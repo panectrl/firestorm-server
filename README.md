@@ -8,10 +8,10 @@ enemy encounters and mission pacing. Gameplay systems run on the server.
 
 ## Downloads
 
-[Download the Windows hosting preview (v0.1.0-preview.2)](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.2).
-The release includes the ZIP and its SHA-256 checksum. Sync the Firestorm
-Workshop item and run the package’s `Check` action. Start when it reports
-`workshopContent: matched`. The previous preview remains available in Releases.
+[Download Windows Hosting Preview 3](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.3).
+The release includes the Windows x86 ZIP and its SHA-256 checksum. Preview 3
+requires the matching Firestorm Workshop update. If Steam still has the
+previous addon, use [Preview 2](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.2).
 
 This repository is Firestorm’s public download page for server hosts. Firestorm’s
 development source is private.
@@ -26,54 +26,30 @@ sessions using the Windows hosting preview.
 
 ## For hosts
 
-The preview is a **Windows x86 server overlay**. It requires a separate
-stock Reactive Drop server installation and matching Firestorm Workshop content.
-It does not include the base game, a custom player client or the development
-repository.
-
-The ZIP includes `server.dll`, an installation and startup script with rollback,
-configuration examples, checksums, and notices. Use the setup instructions in
-the ZIP and match the Workshop VPK checksum listed in the release notes.
+Use PowerShell 7.4 or later and a separate stock Windows x86 Reactive Drop
+dedicated server. The required Steam build and Workshop VPK checksum are listed
+in the release notes. The ZIP includes `server.dll`, the setup and rollback
+launcher, example settings, a changelog, and the optional Service Record relay.
 
 Reactive Drop's [official dedicated-server instructions](https://developer.reactivedrop.com/faq.html#i-would-like-to-run-a-dedicated-server-for-alien-swarm-reactive-drop-and-dont-know-where-to-start)
 explain how to install the base server through SteamCMD.
 
-## Activating Firestorm in Preview 2
+Stop the dedicated server and run these commands from the extracted ZIP. Replace
+the example paths with your server folder and the matching Workshop VPK.
 
-The current public hosting ZIP does **not** automatically select the Firestorm challenge.
-Complete the install and Workshop sync described in the ZIP's README first.
+```powershell
+.\Firestorm-Host.ps1 Setup -ServerRoot D:\ReactiveDropServer -WorkshopVpk D:\Workshop\addon.vpk
+.\Firestorm-Host.ps1 Check -ServerRoot D:\ReactiveDropServer
+.\Firestorm-Host.ps1 Start -ServerRoot D:\ReactiveDropServer
+```
 
-1. Add `rd_enable_workshop_item 3806545472` to the server's `reactivedrop/cfg/workshop.cfg`.
-2. Copy `config/firestorm-activate.cfg` from the hosting ZIP to the server's `reactivedrop/cfg/` folder.
-3. From PowerShell in the extracted hosting ZIP folder, run `SyncWorkshop`, wait for the
-   Workshop item to finish downloading/mounting, and type `quit` in the game server console.
-   Then run `Check` and `Start` (substitute your server folder if different):
+Wait for **Game ready** before joining. The default settings are for LAN play.
+The README inside the ZIP covers public and password-protected servers, getting
+the stock server through SteamCMD, enabling Service Record, and rolling back.
 
-   ```powershell
-   .\Firestorm-Hosting.ps1 -Action SyncWorkshop -ServerRoot "C:\ReactiveDropServer"
-   .\Firestorm-Hosting.ps1 -Action Check -ServerRoot "C:\ReactiveDropServer"
-   .\Firestorm-Hosting.ps1 -Action Start -ServerRoot "C:\ReactiveDropServer" -Public
-   ```
-
-4. **In the running dedicated-server console**, confirm the Firestorm Workshop item is loaded,
-   then enter these commands one at a time:
-
-   ```text
-   rd_workshop_list_vpk_paths
-   exec firestorm-activate
-   changelevel asi-jac1-landingbay_01
-   rd_challenge
-   ```
-
-   The final command should report `horde_firestorm_proto`.
-
-**Do not put `exec firestorm-activate` in `server.cfg` for this preview.** The config can
-execute before Workshop mounting or during subsequent map changes. A `workshopContent: matched`
-result verifies the file on disk, **not** the mounted provider, active challenge, or a
-successful remote join. Verify those separately.
-
-Firestorm-only challenge locking is **off by default**. Other challenges can be selected,
-but compatibility with all third-party challenges is not yet qualified.
+Linux hosts can try the Windows package through Wine. A rented panel needs to
+allow a custom DLL, writable server files, and the package’s startup command.
+Live testing on Wine and rented panels is pending.
 
 ---
 ## Updates and support
