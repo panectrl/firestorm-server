@@ -8,11 +8,12 @@ enemy encounters and mission pacing. Gameplay systems run on the server.
 
 ## Downloads
 
-[Download Windows Hosting Preview 4](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.4).
+[Download Windows Hosting Preview 5](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.5).
 The Windows x86 ZIP and its SHA-256 checksum are on the release page.
-Preview 4 uses the same Workshop addon as [Preview 3](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.3).
-Existing Preview 3 hosts can stop their server and run `Firestorm-Host.ps1 Update`
-from the Preview 4 folder.
+Preview 5 matches the December 1 Workshop update. If you host
+[Preview 4](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.4),
+stop your server and run `Firestorm-Host.ps1 Update` from the Preview 5 folder
+with the updated Workshop VPK.
 
 This repository is Firestorm’s public download page for server hosts. Firestorm’s
 development source is private.

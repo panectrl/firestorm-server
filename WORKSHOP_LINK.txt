@@ -1,7 +1,7 @@
 [h2]Host your own Firestorm server[/h2]
 
-Windows Hosting Preview 4 includes server.dll, a setup and rollback launcher, and checksums. It uses the same Firestorm Workshop addon as Preview 3. Follow the setup instructions in the ZIP.
+Windows Hosting Preview 5 includes server.dll, a setup and rollback launcher, and checksums. It uses the latest Firestorm Workshop addon. Follow the setup instructions in the ZIP.
 
-[url=https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.4]Download Firestorm Windows Hosting Preview 4[/url]
+[url=https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.5]Download Firestorm Windows Hosting Preview 5[/url]
 
 Players can subscribe here and join a Firestorm-enabled server using the standard Reactive Drop client.
