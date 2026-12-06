@@ -8,15 +8,14 @@ enemy encounters and mission pacing. Gameplay systems run on the server.
 
 ## Downloads
 
+[Download Command Deck V86 (experimental)](https://github.com/panectrl/firestorm-server/releases/tag/command-deck-v86). The release includes the Windows x86 server DLL, hosting package, and matching native source. Use the V86 Workshop VPK identified in the release notes.
+
 [Download Windows Hosting Preview 5](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.5).
 The Windows x86 ZIP and its SHA-256 checksum are on the release page.
 Preview 5 matches the December 1 Workshop update. If you host
 [Preview 4](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.4),
 stop your server and run `Firestorm-Host.ps1 Update` from the Preview 5 folder
 with the updated Workshop VPK.
-
-This repository is Firestorm’s public download page for server hosts. Firestorm’s
-development source is private.
 
 ## For players
 
