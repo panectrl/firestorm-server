@@ -8,14 +8,9 @@ enemy encounters and mission pacing. Gameplay systems run on the server.
 
 ## Downloads
 
-[Download Command Deck V87 (experimental)](https://github.com/panectrl/firestorm-server/releases/tag/command-deck-v87). This matches the current Workshop upload and includes the Windows server package, server DLL, exact native source, and V87 VPK. Use the matching addon on the server and each client.
+[Download Command Deck V171 (experimental)](https://github.com/panectrl/firestorm-server/releases/tag/command-deck-v171). The release includes the Windows server package and its checksum. Get the matching V171 addon from [Firestorm on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3806545472) and use it on the server and each client.
 
-[Download Windows Hosting Preview 5](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.5).
-The Windows x86 ZIP and its SHA-256 checksum are on the release page.
-Preview 5 matches the December 1 Workshop update. If you host
-[Preview 4](https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.4),
-stop your server and run `Firestorm-Host.ps1 Update` from the Preview 5 folder
-with the updated Workshop VPK.
+[Earlier releases](https://github.com/panectrl/firestorm-server/releases) include Windows Hosting Preview 5 and Command Deck V87.
 
 ## For players
 

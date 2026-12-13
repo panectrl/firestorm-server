@@ -1,7 +1,7 @@
 [h2]Host your own Firestorm server[/h2]
 
-Windows Hosting Preview 5 includes server.dll, a setup and rollback launcher, and checksums. It uses the latest Firestorm Workshop addon. Follow the setup instructions in the ZIP.
+The experimental Command Deck V171 release includes the Windows server DLL, a setup and rollback launcher, and a checksum. Download the matching V171 addon through Steam Workshop and use it on the server and each client.
 
-[url=https://github.com/panectrl/firestorm-server/releases/tag/v0.1.0-preview.5]Download Firestorm Windows Hosting Preview 5[/url]
+[url=https://github.com/panectrl/firestorm-server/releases/tag/command-deck-v171]Download Firestorm Command Deck V171[/url]
 
 Players can subscribe here and join a Firestorm-enabled server using the standard Reactive Drop client.
