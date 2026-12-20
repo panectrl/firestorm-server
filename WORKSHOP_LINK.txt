@@ -1,7 +1,7 @@
 [h2]Host your own Firestorm server[/h2]
 
-The experimental Command Deck V171 release includes the Windows server DLL, a setup and rollback launcher, and a checksum. Download the matching V171 addon through Steam Workshop and use it on the server and each client.
+Players can subscribe here and join a compatible server with the regular Reactive Drop client.
 
-[url=https://github.com/panectrl/firestorm-server/releases/tag/command-deck-v171]Download Firestorm Command Deck V171[/url]
+Hosts can [url=https://github.com/panectrl/firestorm-server/releases]browse the experimental Windows server packages[/url]. Check the Workshop addon SHA-256 in the release notes before you install. Steam updates this item in place, so older server packages may require a different addon revision.
 
-Players can subscribe here and join a Firestorm-enabled server using the standard Reactive Drop client.
+[url=https://github.com/panectrl/firestorm-server#check-before-installing]Check your addon and set up a server[/url]
