@@ -1,59 +1,52 @@
 # ⚡ FIRESTORM ⚡
 
-Windows dedicated-server downloads and setup instructions for Firestorm in
-**Alien Swarm: Reactive Drop**.
+A co-op mod for **Alien Swarm: Reactive Drop**. Meet on the Command Deck, try your loadout at the range and pick a mission together.
 
-Firestorm changes Marine movement, weapons, equipment recharge, squad recovery,
-enemy encounters and mission pacing. Gameplay systems run on the server.
+**Joining a friend?** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3806545472). Let Steam finish the download, restart Reactive Drop and join your friend's server. Players only need the regular game and the addon.
 
-## Find a matching release
+## Host a game · V257 prerelease
 
-**Players** can [subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3806545472)
-and join a compatible server using the standard Reactive Drop client.
-The creator-hosted server runs intermittently.
+**[Download the Windows x86 host ZIP](https://github.com/panectrl/firestorm-server/releases/download/command-deck-v257/Firestorm-Command-Deck-V257-Windows-x86.zip)** · [Checksum](https://github.com/panectrl/firestorm-server/releases/download/command-deck-v257/Firestorm-Command-Deck-V257-Windows-x86.zip.sha256) · [Release notes](https://github.com/panectrl/firestorm-server/releases/tag/command-deck-v257)
 
-**Hosts** can [browse Windows server downloads](https://github.com/panectrl/firestorm-server/releases).
-Choose the Windows x86 ZIP and its checksum under Assets. Use the release notes to
-match the dedicated server build and the Workshop addon. The automatic GitHub
-source archives contain this documentation only.
+The ZIP includes `server.dll`, a launcher, settings and rollback support. Keep those files together. GitHub's automatic source archives contain this documentation.
 
-> Steam updates the same Workshop item in place. The public V171 host requires
-> the older V171 addon. If no release matches the file your players have,
-> wait for a matching server package before updating.
+> [!IMPORTANT]
+> Check your Steam addon before installing. V257 requires the exact file below. Steam updates the same Workshop item in place and your copy may be older or newer. If it differs, keep your current installation intact and wait for the matching revision. V171 requires its original addon. [Previous releases](https://github.com/panectrl/firestorm-server/releases)
 
-## Check before installing
+This preview targets the **Windows x86 dedicated server 7.1.4.6** (Steam build **25157701**) and **PowerShell 7.4 or newer**. Offline setup, upgrade and recovery checks passed. Live co-op and late joins still need testing on this package.
 
-Locate `steamapps\workshop\content\563560\3806545472\addon.vpk` in the Steam
-library containing your subscription. Compare the following result with the
-**addon** SHA-256 in the release notes. The checksum alongside the ZIP verifies
-the **server download** separately.
+## Check both downloads
+
+From your download folder, adjust the Steam library path and run these checks before extracting the ZIP.
 
 ```powershell
+$zip = 'Firestorm-Command-Deck-V257-Windows-x86.zip'
 $vpk = 'D:\SteamLibrary\steamapps\workshop\content\563560\3806545472\addon.vpk'
-(Get-FileHash -Algorithm SHA256 -LiteralPath $vpk).Hash.ToLowerInvariant()
+$expected = (Get-Content -LiteralPath "$zip.sha256" -Raw).Trim().Split(' ')[0]
+if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Host ZIP mismatch' }
+if ((Get-FileHash -LiteralPath $vpk -Algorithm SHA256).Hash -ne '1f2559bdf6efa91ef3a4e1e164325fb4fbcc43ec9ad37b547416e7a8279d6c0b') {
+    throw 'Workshop addon does not match V257'
+}
 ```
 
-## For hosts
+## Start the server
 
-Use PowerShell 7.4 or later and a separate stock Windows x86 Reactive Drop
-dedicated server. The required Steam build and Workshop VPK checksum are listed
-in the release notes. The ZIP includes `server.dll`, the setup and rollback
-launcher, example settings, a changelog, and the optional Service Record relay.
+Extract the ZIP outside the game and server folders. Use a separate, stopped dedicated server. Open PowerShell in the extracted folder containing `Firestorm-Host.ps1`.
 
 Reactive Drop's [official dedicated-server instructions](https://developer.reactivedrop.com/faq.html#i-would-like-to-run-a-dedicated-server-for-alien-swarm-reactive-drop-and-dont-know-where-to-start)
 explain how to install the base server through SteamCMD.
 
-Stop the dedicated server. From the extracted Command Deck host folder, use
-**Setup** for a fresh stock server or **Update** for an existing managed server.
-Set `$vpk` to the verified path above and change `$root` to your server folder.
+Use **Setup** for a fresh stock server or **Update** for an existing managed server.
+Set `$vpk` again if you're in a new PowerShell window. Change `$root` to your server folder.
 
 ```powershell
+$vpk = 'D:\SteamLibrary\steamapps\workshop\content\563560\3806545472\addon.vpk'
 $root = 'D:\ReactiveDropServer'
 .\Firestorm-Host.ps1 Setup -ServerRoot $root -WorkshopVpk $vpk
 .\Firestorm-Host.ps1 Check -ServerRoot $root -Json
 ```
 
-Confirm that the intended release is installed. Then run
+Confirm `installed` is true and `packageStatus` is `matches`. For friends outside your network, read **Run a session** in the included README and set `access` to `password` or `public` before starting. Then run
 `.\Firestorm-Host.ps1 Start -ServerRoot $root`.
 Wait for **Game ready** before joining. The default settings are for LAN play.
 The README inside the ZIP covers public and password-protected servers, getting
@@ -66,9 +59,7 @@ Live testing on Wine and rented panels is pending.
 ---
 ## Updates and support
 
-Release notes will identify the package version, supported content and validation
-performed. Steam updates can replace a modified server DLL. Stop the server and
-follow the release's reapplication instructions after updating the base server.
+Steam updates can replace a modified server DLL. Stop the server, check the stock build and follow the recovery steps in the included README.
 
 For a hosting problem, open an issue with the package version, stock game build
 and a description of the failure. Keep passwords and personal server settings out
